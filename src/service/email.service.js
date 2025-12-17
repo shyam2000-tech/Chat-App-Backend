@@ -158,4 +158,110 @@ export const sendOtpEmail = async (to, otp) => {
   });
 };
 
+export const sendNewMessageEmail = async (to, senderName, messagePreview) => {
+  await transporter.sendMail({
+    from: `"Chat App" <${user}>`,
+    to,
+    subject: "💬 You have a new message",
+    html: `
+    <div style="
+      background:#f1f5f9;
+      padding:30px 0;
+      font-family: Arial, Helvetica, sans-serif;
+    ">
+      <table align="center" width="100%" cellpadding="0" cellspacing="0"
+        style="
+          max-width:520px;
+          background:#ffffff;
+          border-radius:12px;
+          box-shadow:0 10px 30px rgba(0,0,0,0.08);
+          overflow:hidden;
+        ">
+
+        <!-- HEADER -->
+        <tr>
+          <td style="
+            padding:20px;
+            text-align:center;
+            background:#2563eb;
+            color:#ffffff;
+          ">
+            <h2 style="margin:0;font-size:22px;">
+              Chat App
+            </h2>
+            <p style="margin:6px 0 0;font-size:13px;opacity:0.9;">
+              New Message Alert
+            </p>
+          </td>
+        </tr>
+
+        <!-- BODY -->
+        <tr>
+          <td style="padding:25px;color:#1f2937;">
+            <p style="font-size:16px;margin:0 0 12px;">
+              Hi 👋
+            </p>
+
+            <p style="font-size:15px;line-height:1.6;">
+              <strong>${senderName}</strong> sent you a new message on Chat App.
+            </p>
+
+            <!-- MESSAGE PREVIEW -->
+            <div style="
+              margin:20px 0;
+              padding:15px;
+              background:#f8fafc;
+              border-left:4px solid #2563eb;
+              border-radius:6px;
+              font-size:14px;
+              color:#374151;
+            ">
+              ${messagePreview}
+            </div>
+
+            <!-- BUTTON -->
+            <div style="text-align:center;margin-top:25px;">
+              <a href="http://localhost:3000/home"
+                style="
+                  display:inline-block;
+                  padding:12px 22px;
+                  background:#2563eb;
+                  color:#ffffff;
+                  text-decoration:none;
+                  border-radius:8px;
+                  font-size:14px;
+                  font-weight:600;
+                ">
+                Open Chat
+              </a>
+            </div>
+
+            <p style="
+              margin-top:25px;
+              font-size:13px;
+              color:#6b7280;
+            ">
+              If you’re not expecting this message, you can safely ignore this email.
+            </p>
+          </td>
+        </tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="
+            text-align:center;
+            padding:15px;
+            font-size:12px;
+            color:#9ca3af;
+            background:#f8fafc;
+          ">
+            © ${new Date().getFullYear()} Chat App
+          </td>
+        </tr>
+
+      </table>
+    </div>
+    `,
+  });
+};
 

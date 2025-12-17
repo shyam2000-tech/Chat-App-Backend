@@ -51,9 +51,7 @@ export const register = async (req, res) => {
       `SELECT * FROM otp_verifications
        WHERE email = $1 AND otp = $2 AND expires_at > NOW()`,
       [email, otp]
-    );
-
-    console.log("OtpResult : ",otpResult)
+    )
 
     if (otpResult.rowCount === 0) {
       return res.status(400).json({ message: "Invalid or expired OTP" });
@@ -98,6 +96,7 @@ export const login = async (req, res) => {
     }
 
     const user = result.rows[0];
+    console.log("userdata : ",user)
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
@@ -118,7 +117,8 @@ export const login = async (req, res) => {
     })
 
     res.status(200).json({
-      message: "Login successful"
+      message: "Login successful",
+      data:user
     });
 
   } catch (err) {
@@ -126,4 +126,3 @@ export const login = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
-
